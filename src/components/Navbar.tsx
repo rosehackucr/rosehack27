@@ -30,13 +30,15 @@ const Navbar = () => {
 
   return (
     <nav className="bg-rosehack-darkgreen text-rosehack-cream sticky top-0 z-50">
-      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-6">
+      {/* The right padding keeps the links clear of the fixed MLH badge, and
+          eases off once the viewport is wide enough to fit both. */}
+      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-6 lg:pr-[clamp(1.5rem,calc(46.5rem-50vw),10.5rem)]">
         <Link href="/" className="flex items-center gap-3 text-lg font-bold">
           <Image src="/logo.webp" alt="RoseHack logo" width={36} height={36} />
           RoseHack &rsquo;27
         </Link>
 
-        <div className="hidden items-center gap-10 text-sm uppercase md:flex">
+        <div className="hidden items-center gap-10 text-sm uppercase lg:flex">
           {links.map(({ name, href, children }) =>
             children ? (
               <div key={name} className="group relative">
@@ -77,13 +79,13 @@ const Navbar = () => {
           href="https://athena-wheat.vercel.app/rosehack/forms/participant"
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-rosehack-yellow text-rosehack-darkgreen hidden rounded-full px-7 py-2.5 text-sm font-semibold uppercase transition duration-200 hover:brightness-95 md:block"
+          className="bg-rosehack-yellow text-rosehack-darkgreen hidden rounded-full px-7 py-2.5 text-sm font-semibold uppercase transition duration-200 hover:brightness-95 lg:block"
         >
           Apply Now
         </Link>
 
         <button
-          className="md:hidden"
+          className="-mr-2 lg:hidden"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
           aria-expanded={open}
@@ -97,7 +99,7 @@ const Navbar = () => {
           can't be tabbed to. */}
       <div
         inert={!open}
-        className={`grid transition-[grid-template-rows] duration-300 ease-out md:hidden ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+        className={`grid transition-[grid-template-rows] duration-300 ease-out lg:hidden ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
       >
         <div className="overflow-hidden">
           <div

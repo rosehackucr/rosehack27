@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Meadow from "@/components/scenery/Meadow";
+import { MLH_CODE_OF_CONDUCT_URL } from "@/data/links";
 
 const socials = [
   {
@@ -34,6 +35,14 @@ const Footer = () => {
             <p className="font-light md:text-lg">
               Hosted by Women in Computing at UC Riverside
             </p>
+            <Link
+              href={MLH_CODE_OF_CONDUCT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="focus-visible:outline-rosehack-cream mt-2 inline-block text-sm underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              MLH Code of Conduct
+            </Link>
           </div>
         </div>
 
