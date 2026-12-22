@@ -5,9 +5,41 @@ import Flowers from "@/components/scenery/Flowers";
 import Grass from "@/components/scenery/Grass";
 import { sponsorsFlowers } from "@/components/scenery/flowerLayouts";
 
-// Swap these out for real sponsors as they sign on, e.g.
-// { name: "Acme", logo: "/sponsors/acme.webp", href: "https://acme.com" }
-const sponsors: { name: string; logo: string; href: string }[] = [];
+type Sponsor = {
+  name: string;
+  logo: string;
+  width: number;
+  height: number;
+  // Display height, matched by eye rather than equal: compact marks need to
+  // be taller than wide lockups to carry the same weight.
+  size: string;
+  href?: string;
+};
+
+const sponsors: Sponsor[] = [
+  {
+    name: "UCR School of Business",
+    logo: "/sponsors/ucr-school-of-business.webp",
+    width: 1301,
+    height: 476,
+    size: "h-15",
+  },
+  {
+    name: "ASUCR",
+    logo: "/sponsors/asucr-seal-transparent.webp",
+    width: 417,
+    height: 417,
+    size: "h-19.5",
+  },
+  {
+    // Source is only 164px wide, so keep it under 90px on screen.
+    name: "UCR SIP",
+    logo: "/sponsors/ucr-sip-bear.webp",
+    width: 164,
+    height: 195,
+    size: "h-19",
+  },
+];
 const SLOTS = 4;
 
 const Sponsors = () => {
@@ -33,23 +65,31 @@ const Sponsors = () => {
       </Reveal>
 
       <div className="relative z-10 mt-6 grid w-full max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4">
-        {sponsors.map(({ name, logo, href }, i) => (
-          <Reveal key={name} index={i}>
-            <Link
-              href={href}
-              target="_blank"
-              className="bg-rosehack-cream flex h-24 items-center justify-center rounded-lg p-4"
-            >
-              <Image
-                src={logo}
-                alt={name}
-                width={160}
-                height={64}
-                className="max-h-full w-auto object-contain"
-              />
-            </Link>
-          </Reveal>
-        ))}
+        {sponsors.map(({ name, logo, width, height, size, href }, i) => {
+          const card =
+            "bg-rosehack-cream flex h-24 items-center justify-center rounded-lg p-2";
+          const image = (
+            <Image
+              src={logo}
+              alt={name}
+              width={width}
+              height={height}
+              className={`${size} w-auto max-w-full object-contain`}
+            />
+          );
+
+          return (
+            <Reveal key={name} index={i}>
+              {href ? (
+                <Link href={href} target="_blank" className={card}>
+                  {image}
+                </Link>
+              ) : (
+                <div className={card}>{image}</div>
+              )}
+            </Reveal>
+          );
+        })}
         {Array.from({ length: emptySlots }).map((_, i) => (
           <Reveal key={i} index={sponsors.length + i}>
             <div className="border-rosehack-cream/70 flex h-24 items-center justify-center rounded-lg border-2 border-dashed text-xs uppercase">
