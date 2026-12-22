@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Poppins } from "next/font/google";
 import { ReactQueryClientProvider } from "@/utils/react-query";
 import Footer from "@/components/Footer";
+import MlhBadge from "@/components/MlhBadge";
 import Navbar from "@/components/Navbar";
 import Petals from "@/components/Petals";
 
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps) {
       >
         <ReactQueryClientProvider>
           <Navbar />
+          <MlhBadge />
           {children}
           <Footer />
           <Petals />
