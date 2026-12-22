@@ -19,14 +19,14 @@ type Sponsor = {
 const sponsors: Sponsor[] = [
   {
     name: "UCR School of Business",
-    logo: "/sponsors/ucr-school-of-business.png",
+    logo: "/sponsors/ucr-school-of-business.webp",
     width: 1301,
     height: 476,
     size: "h-15",
   },
   {
     name: "ASUCR",
-    logo: "/sponsors/asucr-seal-transparent.png",
+    logo: "/sponsors/asucr-seal-transparent.webp",
     width: 417,
     height: 417,
     size: "h-19.5",
@@ -34,7 +34,7 @@ const sponsors: Sponsor[] = [
   {
     // Source is only 164px wide, so keep it under 90px on screen.
     name: "UCR SIP",
-    logo: "/sponsors/ucr-sip-bear.png",
+    logo: "/sponsors/ucr-sip-bear.webp",
     width: 164,
     height: 195,
     size: "h-19",
