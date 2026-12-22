@@ -7,3 +7,5 @@ export const MLH_BADGE_URL =
 export const MLH_BADGE_IMAGE =
   "https://logged-assets.s3.amazonaws.com/trust-badge/2027/mlh-trust-badge-2027-white.svg";
 
+export const MLH_CODE_OF_CONDUCT_URL =
+  "https://github.com/MLH/mlh-policies/blob/main/code-of-conduct.md";
